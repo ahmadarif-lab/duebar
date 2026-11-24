@@ -18,6 +18,10 @@ enum Snapshot {
         if lockMode == "touch" { AppLock.shared.setForPreviewTouchOnly() }
         // "both": a password and Touch ID, locked; "open": the same but unlocked (for the Settings pane).
         if lockMode == "both" || lockMode == "open" { AppLock.shared.setForPreview(password: "x", touchID: true, locked: lockMode == "both") }
+        // DUEBAR_SNAPSHOT_ACCOUNT=1 shows a made-up signed-in account.
+        if ProcessInfo.processInfo.environment["DUEBAR_SNAPSHOT_ACCOUNT"] == "1" {
+            context.sync.setForPreview(session: AuthSession(token: "preview", email: "dina.rahma@example.com", name: "Dina Rahma"))
+        }
         let themes = (ProcessInfo.processInfo.environment["DUEBAR_SNAPSHOT_THEMES"] ?? "dark,light").split(separator: ",").map(String.init)
         for theme in themes {
             UserDefaults.standard.set(theme, forKey: SettingsKey.theme)
@@ -31,7 +35,7 @@ enum Snapshot {
             let sample = context.store.ledger.allPayments.first { $0.name == "iCloud 2TB" }
             write(PaymentForm(original: sample, onDone: {}).environmentObject(context.store).environmentObject(context.sync).environmentObject(context.rates).themedWindow(), scheme: scheme, to: dir.appendingPathComponent("form-\(theme).png"))
             write(MasterPasswordSheet(mode: .set, done: {}).environmentObject(context.sync), scheme: scheme, to: dir.appendingPathComponent("password-sheet-\(theme).png"))
-            for (name, tab) in [("general", SettingsTab.general), ("data", .data), ("account", .account)] {
+            for (name, tab) in [("general", SettingsTab.general), ("reminders", .reminders), ("data", .data), ("account", .account)] {
                 write(SettingsView(initialTab: tab).environmentObject(context.store).environmentObject(context.sync).environmentObject(context.rates).themedWindow(), scheme: scheme,
                       to: dir.appendingPathComponent("settings-\(name)-\(theme).png"))
             }

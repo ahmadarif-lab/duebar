@@ -62,6 +62,13 @@ final class SyncService: ObservableObject {
 
     var isSignedIn: Bool { session != nil }
 
+    /// Snapshots only: show a signed-in account without any network.
+    func setForPreview(session preview: AuthSession) {
+        session = preview
+        lastSync = Date()
+        state = .idle
+    }
+
     private var client: SyncClient? {
         SyncClient(server: Sync.server)
     }
