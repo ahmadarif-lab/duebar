@@ -66,7 +66,7 @@ The wire protocol is in [`docs/sync-api.md`](docs/sync-api.md). The server is a 
 Scripts/run_dev.sh                  # debug run, with its own data folder
 Scripts/build_app.sh                # dist/DueBar.app
 swift test                          # model, repeat, merge and lock tests
-Scripts/integration_test.sh         # sync tests against the API server (needs a duebar-api checkout)
+Scripts/integration_test.sh         # sync tests against the API server (needs a duebar-api checkout and Go)
 ```
 
 Without a Google client ID the app builds and runs fully local, with sign-in disabled. To enable it, create an OAuth client of type **Desktop app** in Google Cloud Console (scopes `openid email profile`), pass it as `DUEBAR_GOOGLE_CLIENT_ID` and `DUEBAR_GOOGLE_CLIENT_SECRET` to `Scripts/build_app.sh`, and add the same ID to the server's `GOOGLE_CLIENT_IDS`.
